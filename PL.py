@@ -10,30 +10,44 @@ class InvalidResultError(Exception):
 
 class Player:
 
-    series_wins = 0
-    series_losses = 0
-    series_ties = 0
-    round_wins = 0
-    round_losses = 0
-    round_ties = 0
+    SERIES_WINS = 0
+    SERIES_TIES = 0
+    SERIES_LOSSES = 0
+    ROUND_WINS = 0
+    ROUND_TIES = 0
+    ROUND_LOSSES = 0
 
     def __init__(self,name:str,plays:list):
+        """
+        Initialize the name, plays and statistics.
+        """
         self.name = name
         self.plays = plays
-        self.series = [self.series_wins, self.series_ties, self.series_losses]
-        self.rounds = [self.round_wins, self.round_ties, self.round_losses]
+        self.series = [self.SERIES_WINS, self.SERIES_TIES, self.SERIES_LOSSES]
+        self.rounds = [self.ROUND_WINS, self.ROUND_TIES, self.ROUND_LOSSES]
     
     def get_play(self,round,number):
+        """
+        Return the play for match 1 through 5 (one-based).
+        """
         pass
 
     def record_round(self,result):
+        """
+        Increment the appropriate round statistic.
+        """
         pass
     
     def record_series(self,result):
+        """
+        Increment the appropriate series statistic.
+        """
         pass
 
     def __str__(self):
-        """Return a readable account of the tournament."""
+        """
+        Return a readable representation of the player and statistics.
+        """
         # return f"Name: {self.name} | Series: Wins {self.series[0]} Ties {self.series[1]} Losses {self.series[2]} | Rounds: Wins {self.rounds[0]} Ties {self.rounds[1]} Losses {self.rounds[2]}"
         returnstr = ""
         for key, val in vars(self).items():
@@ -47,3 +61,4 @@ if __name__ == "__main__":
     for idx, player in enumerate(players):
         print(f"Player #{idx+1}")
         print(player)
+    
