@@ -23,26 +23,55 @@ class Player:
         """
         self.name = name
         self.plays = plays
-        self.series = [self.SERIES_WINS, self.SERIES_TIES, self.SERIES_LOSSES]
-        self.rounds = [self.ROUND_WINS, self.ROUND_TIES, self.ROUND_LOSSES]
     
-    def get_play(self,round,number):
+    def get_play(self,round_number):
         """
         Return the play for match 1 through 5 (one-based).
         """
-        pass
+        if round_number == 1:
+            play = self.plays[0]
+        elif round_number == 2:
+            play = self.plays[1]
+        elif round_number == 3:
+            play = self.plays[2]
+        elif round_number == 4:
+            play = self.plays[3]
+        elif round_number == 5:
+            play = self.plays[4]
 
+        if play.lower() == "r":
+            play = "Rock"
+        elif play.lower() == "p":
+            play = "Paper"
+        elif play.lower() == "s":
+            play = "Scissors"
+        return play
+
+    def validate(self,result):
+        """Normalize win, loss, or tie; reject other values."""
+        if not isinstance(result, str) or result.lower() not in ("win", "loss", "tie"):
+            raise InvalidResultError("Must pass in 'win', 'loss', or 'tie'.")
+        return result.lower()
+    
     def record_round(self,result):
         """
         Increment the appropriate round statistic.
         """
-        pass
+        result = self.validate(result)
+        key = {"win": "wins", "loss": "losses", "tie": "ties"}[result]
+        self.ROUND_WINS += (key == "wins")
+        self.ROUND_LOSSES += (key == "losses")
+        self.ROUND_TIES += (key == "ties")
     
     def record_series(self,result):
         """
         Increment the appropriate series statistic.
         """
-        pass
+        result = self.validate(result)
+        key = {"win": "wins", "loss": "losses", "tie": "ties"}[result]
+        self.SERIES_WINS += (key == "wins")
+        self.SERIES_LOSSES += (key == "losses")
+        self.SERIES_TIES += (key == "ties")
 
     def __str__(self):
         """
@@ -58,6 +87,12 @@ class Player:
 
 if __name__ == "__main__":
     players = [Player("test1", ["r","p","s","s","p"]),Player("test2", ["p","r","r","s","p"])]
+    players[0].get_play(1)
+    players[0].record_round("win")
+    players[0].record_round("loss")
+    players[0].record_series("tie")
+    players[1].record_series("win")
+    players[1].record_round("loss")
     for idx, player in enumerate(players):
         print(f"Player #{idx+1}")
         print(player)
